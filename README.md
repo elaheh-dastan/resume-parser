@@ -13,17 +13,20 @@ docker-compose up
 ### Using Local Virtual Environment
 
 1. Create and activate virtual environment:
+
 ```bash
 uv venv
 source .venv/bin/activate
 ```
 
 2. Install dependencies:
+
 ```bash
 uv pip install -e .
 ```
 
 3. Run the server:
+
 ```bash
 python main.py
 ```
@@ -37,11 +40,13 @@ The API will be available at `http://localhost:8000`
 Retrieves all resumes from the configured folder and returns parsed information.
 
 **Request:**
+
 ```bash
 curl http://localhost:8000/resumes
 ```
 
 **Response:**
+
 ```json
 [
   {
@@ -75,6 +80,7 @@ curl http://localhost:8000/resumes
 Matches a resume against job postings from provided URLs and returns the top 3 matches sorted by match score.
 
 **Request:**
+
 ```bash
 curl -X POST http://localhost:8000/match \
   -H "Content-Type: application/json" \
@@ -90,6 +96,7 @@ curl -X POST http://localhost:8000/match \
 ```
 
 **Response:**
+
 ```json
 {
   "matches": [
@@ -122,16 +129,18 @@ curl -X POST http://localhost:8000/match \
 Generates three bespoke technical interview questions for a candidate based on their missing skills for a specific job posting.
 
 **Request:**
+
 ```bash
 curl -X POST http://localhost:8000/questions \
   -H "Content-Type: application/json" \
   -d '{
-    "resume_id": "382601711f3502457998d25b7daba82b",
+    "resume_id": "aecc5b1ee2eeb102d0194fecc22167cb",
     "url": "https://careers.divar.ir/positions/AI-Software-Engineer-C9D9A5F4A7"
   }'
 ```
 
 **Response:**
+
 ```json
 {
   "url": "https://careers.divar.ir/positions/AI-Software-Engineer-C9D9A5F4A7",
@@ -152,21 +161,25 @@ The project includes comprehensive unit tests with mocked external dependencies 
 ### Running Tests
 
 1. Install test dependencies:
+
 ```bash
 uv pip install -e ".[dev]"
 ```
 
 2. Run all tests:
+
 ```bash
 pytest
 ```
 
 3. Run tests with verbose output:
+
 ```bash
 pytest -v
 ```
 
 4. Run specific test file:
+
 ```bash
 pytest test_main.py
 ```
@@ -174,6 +187,7 @@ pytest test_main.py
 ### Test Coverage
 
 The test suite includes:
+
 - **PDF parsing edge cases**: Corrupted PDFs, empty PDFs, malformed text
 - **HTTP request edge cases**: Failed requests, timeouts, empty responses
 - **Match endpoint edge cases**: Invalid resume IDs, failed URL fetches, missing requirements
@@ -206,6 +220,7 @@ When using Docker Compose, Neo4j is automatically available. Set `STORAGE_BACKEN
 ### Neo4j Setup
 
 1. **Run migrations** (if using Neo4j directly):
+
    ```bash
    # Connect to Neo4j browser at http://localhost:7474
    # Or use cypher-shell
@@ -223,6 +238,7 @@ Once resumes are loaded via the `/resumes` endpoint, you can query the graph dat
 #### Basic Queries
 
 **Get all resumes:**
+
 ```cypher
 MATCH (r:Resume)
 RETURN r.resume_id, r.full_name, r.email, r.years_experience_total
@@ -243,12 +259,14 @@ LIMIT 10
 ```
 
 **Get a specific resume with all skills:**
+
 ```cypher
 MATCH (r:Resume {resume_id: 'your-resume-id'})-[:HAS_SKILL]->(s:Skill)
 RETURN r, collect(s) as skills
 ```
 
 **Find resumes by skill:**
+
 ```cypher
 MATCH (r:Resume)-[:HAS_SKILL]->(s:Skill)
 WHERE toLower(s.name) CONTAINS toLower('python')
@@ -257,6 +275,7 @@ ORDER BY s.years_used DESC
 ```
 
 **Find resumes with multiple specific skills:**
+
 ```cypher
 MATCH (r:Resume)-[:HAS_SKILL]->(s:Skill)
 WHERE s.name IN ['Python', 'Docker', 'Kubernetes']
@@ -266,6 +285,7 @@ RETURN r.full_name, r.email, skills
 ```
 
 **Search resumes by name:**
+
 ```cypher
 MATCH (r:Resume)
 WHERE toLower(r.full_name) CONTAINS toLower('john')
@@ -273,6 +293,7 @@ RETURN r.full_name, r.email, r.phone
 ```
 
 **Find most common skills:**
+
 ```cypher
 MATCH (r:Resume)-[:HAS_SKILL]->(s:Skill)
 RETURN s.name as skill, count(r) as resume_count
@@ -281,6 +302,7 @@ LIMIT 20
 ```
 
 **Find candidates with experience in a skill:**
+
 ```cypher
 MATCH (r:Resume)-[:HAS_SKILL]->(s:Skill)
 WHERE s.name = 'Python' AND s.years_used >= 3
@@ -291,6 +313,7 @@ ORDER BY s.years_used DESC
 #### Advanced Queries
 
 **Find resumes matching multiple skills with years of experience:**
+
 ```cypher
 MATCH (r:Resume)-[:HAS_SKILL]->(s:Skill)
 WHERE s.name IN ['Python', 'Docker'] AND s.years_used >= 2
@@ -300,6 +323,7 @@ RETURN r.full_name, r.email, skill_details
 ```
 
 **Find candidates with similar skill sets:**
+
 ```cypher
 MATCH (r1:Resume)-[:HAS_SKILL]->(s:Skill)<-[:HAS_SKILL]-(r2:Resume)
 WHERE r1.resume_id <> r2.resume_id
@@ -311,10 +335,11 @@ LIMIT 10
 ```
 
 **Get resume statistics:**
+
 ```cypher
 MATCH (r:Resume)
 OPTIONAL MATCH (r)-[:HAS_SKILL]->(s:Skill)
-RETURN 
+RETURN
   count(DISTINCT r) as total_resumes,
   count(DISTINCT s) as total_skills,
   avg(r.years_experience_total) as avg_years_experience,
@@ -322,6 +347,7 @@ RETURN
 ```
 
 **Find top candidates by total experience:**
+
 ```cypher
 MATCH (r:Resume)
 WHERE r.years_experience_total IS NOT NULL
@@ -354,8 +380,7 @@ with driver.session() as session:
         WHERE s.name = 'Python'
         RETURN r.full_name, s.years_used
     """)
-    
+
     for record in result:
         print(f"{record['r.full_name']}: {record['s.years_used']} years")
 ```
-
