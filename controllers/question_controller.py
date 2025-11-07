@@ -58,7 +58,7 @@ class QuestionController:
             job_requirements = self.job_posting_service.extract_job_requirements(job_text)
             
             # Get missing skills
-            missing_skills = self.matching_service.get_missing_skills(resume_skills, job_requirements)
+            missing_skills = await self.matching_service.get_missing_skills(resume_skills, job_requirements)
             
             # Generate questions using LLM
             questions = await self.question_service.generate_questions(

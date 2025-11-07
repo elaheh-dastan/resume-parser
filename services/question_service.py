@@ -14,22 +14,40 @@ class QuestionService:
     def __init__(
         self,
         api_key: str = None,
-        model: str = "google/gemini-2.0-flash-exp:free",
-        base_url: str = "https://openrouter.ai/api"
+        model: str = None,
+        base_url: str = None,
+        text_limit: int = None
     ):
         """
         Initialize the QuestionService.
         
         Args:
             api_key: API key for the LLM service (defaults to env var OPENROUTER_API_KEY)
-            model: Model name to use
-            base_url: Base URL for the API endpoint
+            model: Model name to use (defaults to env var LLM_QUESTION_MODEL or LLM_MODEL)
+            base_url: Base URL for the API endpoint (defaults to env var LLM_BASE_URL)
+            text_limit: Maximum text length to send to LLM (defaults to env var LLM_QUESTION_TEXT_LIMIT)
         """
         self.api_key = api_key or os.getenv("OPENROUTER_API_KEY", "")
         if not self.api_key:
             logger.warning("No API key provided. Set OPENROUTER_API_KEY environment variable.")
-        self.model = model
-        self.base_url = base_url
+        
+        # Model name: use parameter, then LLM_QUESTION_MODEL, then LLM_MODEL, then default
+        self.model = model or os.getenv("LLM_QUESTION_MODEL") or os.getenv("LLM_MODEL", "google/gemini-2.0-flash-exp:free")
+        
+        # Base URL: use parameter or env var or default
+        self.base_url = base_url or os.getenv("LLM_BASE_URL", "https://openrouter.ai/api")
+        
+        # Text limit: use parameter or env var or default
+        if text_limit is not None:
+            self.text_limit = text_limit
+        else:
+            text_limit_str = os.getenv("LLM_QUESTION_TEXT_LIMIT") or os.getenv("LLM_TEXT_LIMIT", "500")
+            try:
+                self.text_limit = int(text_limit_str)
+            except ValueError:
+                logger.warning(f"Invalid LLM_QUESTION_TEXT_LIMIT value '{text_limit_str}', using default 500")
+                self.text_limit = 500
+        
         self._client = None
     
     async def _get_client(self) -> OpenAIClient:
@@ -87,7 +105,8 @@ class QuestionService:
             prompt_context += f" Candidate name: {candidate_name}."
         
         if job_context:
-            prompt_context += f"\n\nJob context: {job_context[:500]}"
+            # Limit job context text (configurable via env var)
+            prompt_context += f"\n\nJob context: {job_context[:self.text_limit]}"
         
         system_prompt = """You are an experienced technical interviewer. Your task is to generate exactly three 
         bespoke, technical interview questions tailored to assess a candidate's knowledge and experience in specific 
