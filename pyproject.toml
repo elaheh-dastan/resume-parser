@@ -9,6 +9,7 @@ dependencies = [
     "pdfplumber==0.10.3",
     "httpx==0.25.2",
     "beautifulsoup4==4.12.2",
+    "neo4j==5.15.0",
 ]
 
 [tool.uv]

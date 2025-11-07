@@ -181,3 +181,167 @@ The test suite includes:
 
 All external calls (PDF reading, HTTP requests) are properly mocked to ensure tests run quickly and reliably without external dependencies.
 
+## Storage Backend
+
+The application supports two storage backends:
+
+- **In-Memory Storage** (default): Fast, ephemeral storage for development and testing
+- **Neo4j Graph Database**: Persistent graph database for production use with advanced querying capabilities
+
+### Switching Storage Backends
+
+Set the `STORAGE_BACKEND` environment variable:
+
+```bash
+# Use in-memory storage (default)
+export STORAGE_BACKEND=memory
+
+# Use Neo4j
+export STORAGE_BACKEND=neo4j
+```
+
+When using Docker Compose, Neo4j is automatically available. Set `STORAGE_BACKEND=neo4j` in your `.env` file or as an environment variable.
+
+### Neo4j Setup
+
+1. **Run migrations** (if using Neo4j directly):
+   ```bash
+   # Connect to Neo4j browser at http://localhost:7474
+   # Or use cypher-shell
+   cypher-shell -u neo4j -p password < migrations/001_initial_schema.cypher
+   ```
+
+2. **Access Neo4j Browser**:
+   - URL: `http://localhost:7474`
+   - Default credentials: `neo4j` / `password` (change via `NEO4J_PASSWORD` env var)
+
+### Querying Neo4j
+
+Once resumes are loaded via the `/resumes` endpoint, you can query the graph database directly using Cypher queries.
+
+#### Basic Queries
+
+**Get all resumes:**
+```cypher
+MATCH (r:Resume)
+RETURN r.resume_id, r.full_name, r.email, r.years_experience_total
+LIMIT 10
+```
+
+**Get a specific resume with all skills:**
+```cypher
+MATCH (r:Resume {resume_id: 'your-resume-id'})-[:HAS_SKILL]->(s:Skill)
+RETURN r, collect(s) as skills
+```
+
+**Find resumes by skill:**
+```cypher
+MATCH (r:Resume)-[:HAS_SKILL]->(s:Skill)
+WHERE toLower(s.name) CONTAINS toLower('python')
+RETURN r.full_name, r.email, s.name as skill, s.years_used
+ORDER BY s.years_used DESC
+```
+
+**Find resumes with multiple specific skills:**
+```cypher
+MATCH (r:Resume)-[:HAS_SKILL]->(s:Skill)
+WHERE s.name IN ['Python', 'Docker', 'Kubernetes']
+WITH r, collect(DISTINCT s.name) as skills
+WHERE size(skills) >= 2
+RETURN r.full_name, r.email, skills
+```
+
+**Search resumes by name:**
+```cypher
+MATCH (r:Resume)
+WHERE toLower(r.full_name) CONTAINS toLower('john')
+RETURN r.full_name, r.email, r.phone
+```
+
+**Find most common skills:**
+```cypher
+MATCH (r:Resume)-[:HAS_SKILL]->(s:Skill)
+RETURN s.name as skill, count(r) as resume_count
+ORDER BY resume_count DESC
+LIMIT 20
+```
+
+**Find candidates with experience in a skill:**
+```cypher
+MATCH (r:Resume)-[:HAS_SKILL]->(s:Skill)
+WHERE s.name = 'Python' AND s.years_used >= 3
+RETURN r.full_name, r.email, s.years_used
+ORDER BY s.years_used DESC
+```
+
+#### Advanced Queries
+
+**Find resumes matching multiple skills with years of experience:**
+```cypher
+MATCH (r:Resume)-[:HAS_SKILL]->(s:Skill)
+WHERE s.name IN ['Python', 'Docker'] AND s.years_used >= 2
+WITH r, collect({skill: s.name, years: s.years_used}) as skill_details
+WHERE size(skill_details) = 2
+RETURN r.full_name, r.email, skill_details
+```
+
+**Find candidates with similar skill sets:**
+```cypher
+MATCH (r1:Resume)-[:HAS_SKILL]->(s:Skill)<-[:HAS_SKILL]-(r2:Resume)
+WHERE r1.resume_id <> r2.resume_id
+WITH r1, r2, count(DISTINCT s) as common_skills
+WHERE common_skills >= 3
+RETURN r1.full_name as candidate1, r2.full_name as candidate2, common_skills
+ORDER BY common_skills DESC
+LIMIT 10
+```
+
+**Get resume statistics:**
+```cypher
+MATCH (r:Resume)
+OPTIONAL MATCH (r)-[:HAS_SKILL]->(s:Skill)
+RETURN 
+  count(DISTINCT r) as total_resumes,
+  count(DISTINCT s) as total_skills,
+  avg(r.years_experience_total) as avg_years_experience,
+  max(r.years_experience_total) as max_years_experience
+```
+
+**Find top candidates by total experience:**
+```cypher
+MATCH (r:Resume)
+WHERE r.years_experience_total IS NOT NULL
+RETURN r.full_name, r.email, r.years_experience_total,
+       [(r)-[:HAS_SKILL]->(s:Skill) | s.name] as skills
+ORDER BY r.years_experience_total DESC
+LIMIT 10
+```
+
+#### Using the Neo4j Browser
+
+1. Start the application with `STORAGE_BACKEND=neo4j`
+2. Load resumes via `GET /resumes`
+3. Open Neo4j Browser at `http://localhost:7474`
+4. Login with credentials (default: `neo4j` / `password`)
+5. Run any of the queries above in the query editor
+
+#### Programmatic Access
+
+You can also query Neo4j programmatically using the Python driver:
+
+```python
+from neo4j import GraphDatabase
+
+driver = GraphDatabase.driver("bolt://localhost:7687", auth=("neo4j", "password"))
+
+with driver.session() as session:
+    result = session.run("""
+        MATCH (r:Resume)-[:HAS_SKILL]->(s:Skill)
+        WHERE s.name = 'Python'
+        RETURN r.full_name, s.years_used
+    """)
+    
+    for record in result:
+        print(f"{record['r.full_name']}: {record['s.years_used']} years")
+```
+

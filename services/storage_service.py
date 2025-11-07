@@ -1,7 +1,8 @@
 from typing import Dict, Optional
+from .base_storage_service import BaseStorageService
 
 
-class StorageService:
+class InMemoryStorageService(BaseStorageService):
     """Service for managing in-memory storage of parsed resumes."""
     
     def __init__(self):
@@ -22,4 +23,8 @@ class StorageService:
     def get_all(self) -> Dict[str, Dict]:
         """Get all cached resumes."""
         return self._cache.copy()
+
+
+# Alias for backward compatibility
+StorageService = InMemoryStorageService
 
