@@ -5,9 +5,11 @@ from services.resume_service import ResumeService
 from services.job_posting_service import JobPostingService
 from services.matching_service import MatchingService
 from services.storage_service import StorageService
+from services.question_service import QuestionService
 from controllers.resume_controller import ResumeController
 from controllers.match_controller import MatchController
-from models.request_models import MatchRequest
+from controllers.question_controller import QuestionController
+from models.request_models import MatchRequest, QuestionsRequest
 
 # Initialize FastAPI app
 app = FastAPI()
@@ -20,10 +22,14 @@ resume_service = ResumeService()
 job_posting_service = JobPostingService()
 matching_service = MatchingService()
 storage_service = StorageService()
+question_service = QuestionService()
 
 # Initialize controllers
 resume_controller = ResumeController(resume_service, storage_service, RESUMES_FOLDER)
 match_controller = MatchController(job_posting_service, matching_service, storage_service)
+question_controller = QuestionController(
+    question_service, job_posting_service, matching_service, storage_service
+)
 
 
 @app.get("/resumes")
@@ -36,6 +42,12 @@ async def get_resumes():
 async def match_resume(request: MatchRequest):
     """POST endpoint to match a resume against job postings."""
     return await match_controller.match_resume(request)
+
+
+@app.post("/questions")
+async def generate_questions(request: QuestionsRequest):
+    """POST endpoint to generate interview questions for a candidate based on missing skills."""
+    return await question_controller.generate_questions(request)
 
 
 if __name__ == "__main__":

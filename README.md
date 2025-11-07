@@ -116,6 +116,34 @@ curl -X POST http://localhost:8000/match \
 
 **Note:** The endpoint returns exactly 3 matches, sorted in descending order by `match_score` (0-1 float). If fewer than 3 URLs are provided, the remaining slots will be filled with placeholder entries.
 
+### POST /questions
+
+Generates three bespoke technical interview questions for a candidate based on their missing skills for a specific job posting.
+
+**Request:**
+```bash
+curl -X POST http://localhost:8000/questions \
+  -H "Content-Type: application/json" \
+  -d '{
+    "resume_id": "aecc5b1ee2eeb102d0194fecc22167cb",
+    "url": "https://careers.divar.ir/positions/AI-Software-Engineer-C9D9A5F4A7"
+  }'
+```
+
+**Response:**
+```json
+{
+  "url": "https://careers.divar.ir/positions/AI-Software-Engineer-C9D9A5F4A7",
+  "questions": [
+    "Can you explain your understanding of Kubernetes and how you would use it in a production environment?",
+    "Describe a scenario where you would implement container orchestration using Kubernetes. What challenges might you face?",
+    "How would you approach learning Kubernetes if you needed to deploy a microservices architecture? What resources and strategies would you use?"
+  ]
+}
+```
+
+**Note:** The endpoint uses an LLM to generate three tailored technical questions based on the candidate's missing skills. Set the `OPENROUTER_API_KEY` environment variable for LLM functionality. If the API key is not set, the service will return fallback questions.
+
 ## Testing
 
 The project includes comprehensive unit tests with mocked external dependencies to test edge cases.

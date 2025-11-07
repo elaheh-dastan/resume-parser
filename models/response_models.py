@@ -36,3 +36,8 @@ class MatchResult(BaseModel):
 class MatchResponse(BaseModel):
     matches: List[MatchResult]
 
+
+class QuestionsResponse(BaseModel):
+    url: str
+    questions: List[str]
+

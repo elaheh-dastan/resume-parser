@@ -6,3 +6,8 @@ class MatchRequest(BaseModel):
     resume_id: str
     urls: List[str]
 
+
+class QuestionsRequest(BaseModel):
+    resume_id: str
+    url: str
+
