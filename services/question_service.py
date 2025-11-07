@@ -106,8 +106,8 @@ class QuestionService:
         - Practical experience and problem-solving
         - Ability to learn and adapt
 
-        And Try to include all missing skills in the questions.
-        
+        And Try to include all missing skills in the questions so that at least one question is about each skill.
+
         Return a JSON array with exactly 3 questions."""
         
         try:
@@ -115,6 +115,8 @@ class QuestionService:
                 {"role": "system", "content": system_prompt},
                 {"role": "user", "content": user_prompt}
             ]
+
+            logger.info(f"User prompt: {user_prompt}")
             
             response = await client.chat_completions(
                 messages=messages,
