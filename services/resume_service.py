@@ -4,9 +4,11 @@ from pathlib import Path
 from typing import List, Dict, Optional
 import pdfplumber
 
+from services.base_resume_service import BaseResumeService
 
-class ResumeService:
-    """Service for parsing and extracting data from resume PDFs."""
+
+class ResumeService(BaseResumeService):
+    """Service for parsing and extracting data from resume PDFs using regex-based extraction."""
     
     @staticmethod
     def extract_text_from_pdf(pdf_path: Path) -> str:
@@ -218,8 +220,8 @@ class ResumeService:
         return ' '.join(first_paragraph)[:1000] if first_paragraph else None
     
     @staticmethod
-    def parse_resume(pdf_path: Path) -> Dict:
-        """Parse a resume PDF and extract structured data."""
+    def _parse_resume_sync(pdf_path: Path) -> Dict:
+        """Parse a resume PDF and extract structured data (synchronous implementation)."""
         file_name = pdf_path.name
         # Generate stable resume_id based on file name
         resume_id = hashlib.md5(file_name.encode()).hexdigest()
@@ -253,4 +255,11 @@ class ResumeService:
         }
         
         return resume_data
+    
+    async def parse_resume(self, pdf_path: Path) -> Dict:
+        """Parse a resume PDF and extract structured data (async interface)."""
+        # Run sync method in async context (compatible with Python 3.8+)
+        import asyncio
+        loop = asyncio.get_event_loop()
+        return await loop.run_in_executor(None, self._parse_resume_sync, pdf_path)
 

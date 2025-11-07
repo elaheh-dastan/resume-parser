@@ -3,7 +3,7 @@ from fastapi.responses import JSONResponse
 from pathlib import Path
 from typing import List
 
-from services.resume_service import ResumeService
+from services.base_resume_service import BaseResumeService
 from services.storage_service import StorageService
 from models.response_models import ResumeResponse
 
@@ -11,7 +11,7 @@ from models.response_models import ResumeResponse
 class ResumeController:
     """Controller for resume-related endpoints."""
     
-    def __init__(self, resume_service: ResumeService, storage_service: StorageService, resumes_folder: Path):
+    def __init__(self, resume_service: BaseResumeService, storage_service: StorageService, resumes_folder: Path):
         self.resume_service = resume_service
         self.storage_service = storage_service
         self.resumes_folder = resumes_folder
@@ -32,8 +32,8 @@ class ResumeController:
             resumes = []
             for pdf_path in pdf_files:
                 try:
-                    # Check if already in cache
-                    resume_data = self.resume_service.parse_resume(pdf_path)
+                    # Parse resume (both services now have async interface)
+                    resume_data = await self.resume_service.parse_resume(pdf_path)
                     resume_id = resume_data["resume_id"]
                     
                     # Store in cache

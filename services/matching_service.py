@@ -1,12 +1,14 @@
-from typing import List, Dict
+from typing import List, Dict, Optional
+
+from services.base_matching_service import BaseMatchingService
 
 
-class MatchingService:
-    """Service for matching resumes against job postings."""
+class MatchingService(BaseMatchingService):
+    """Service for matching resumes against job postings using rule-based matching."""
     
     @staticmethod
-    def calculate_match_score(resume_skills: List[Dict], job_requirements: List[str]) -> float:
-        """Calculate match score between resume skills and job requirements."""
+    def _calculate_match_score_sync(resume_skills: List[Dict], job_requirements: List[str]) -> float:
+        """Calculate match score between resume skills and job requirements (synchronous implementation)."""
         if not job_requirements:
             return 0.0
         
@@ -26,9 +28,24 @@ class MatchingService:
         score = matches / len(job_requirements)
         return min(score, 1.0)  # Cap at 1.0
     
+    async def calculate_match_score(
+        self,
+        resume_skills: List[Dict],
+        job_requirements: List[str],
+        resume_text: Optional[str] = None,
+        job_text: Optional[str] = None
+    ) -> float:
+        """Calculate match score between resume skills and job requirements (async interface)."""
+        # Run sync method in async context (compatible with Python 3.8+)
+        import asyncio
+        loop = asyncio.get_event_loop()
+        return await loop.run_in_executor(
+            None, self._calculate_match_score_sync, resume_skills, job_requirements
+        )
+    
     @staticmethod
-    def get_missing_skills(resume_skills: List[Dict], job_requirements: List[str]) -> List[str]:
-        """Get list of missing skills from job requirements."""
+    def _get_missing_skills_sync(resume_skills: List[Dict], job_requirements: List[str]) -> List[str]:
+        """Get list of missing skills from job requirements (synchronous implementation)."""
         if not job_requirements:
             return []
         
@@ -46,11 +63,30 @@ class MatchingService:
         
         return missing
     
+    async def get_missing_skills(
+        self,
+        resume_skills: List[Dict],
+        job_requirements: List[str],
+        resume_text: Optional[str] = None,
+        job_text: Optional[str] = None
+    ) -> List[str]:
+        """Get list of missing skills from job requirements (async interface)."""
+        # Run sync method in async context (compatible with Python 3.8+)
+        import asyncio
+        loop = asyncio.get_event_loop()
+        return await loop.run_in_executor(
+            None, self._get_missing_skills_sync, resume_skills, job_requirements
+        )
+    
     @staticmethod
-    def generate_explanation(resume_skills: List[Dict], job_requirements: List[str], match_score: float) -> str:
-        """Generate explanation for the match score."""
+    def _generate_explanation_sync(
+        resume_skills: List[Dict],
+        job_requirements: List[str],
+        match_score: float
+    ) -> str:
+        """Generate explanation for the match score (synchronous implementation)."""
         resume_skill_names = [skill["name"] for skill in resume_skills]
-        missing_skills = MatchingService.get_missing_skills(resume_skills, job_requirements)
+        missing_skills = MatchingService._get_missing_skills_sync(resume_skills, job_requirements)
         
         matched_count = len(job_requirements) - len(missing_skills)
         total_requirements = len(job_requirements)
@@ -70,4 +106,20 @@ class MatchingService:
                 explanation += f" and {len(missing_skills) - 5} more."
         
         return explanation
+    
+    async def generate_explanation(
+        self,
+        resume_skills: List[Dict],
+        job_requirements: List[str],
+        match_score: float,
+        resume_text: Optional[str] = None,
+        job_text: Optional[str] = None
+    ) -> str:
+        """Generate explanation for the match score (async interface)."""
+        # Run sync method in async context (compatible with Python 3.8+)
+        import asyncio
+        loop = asyncio.get_event_loop()
+        return await loop.run_in_executor(
+            None, self._generate_explanation_sync, resume_skills, job_requirements, match_score
+        )
 

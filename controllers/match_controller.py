@@ -3,7 +3,7 @@ from fastapi.responses import JSONResponse
 from typing import List
 
 from services.job_posting_service import JobPostingService
-from services.matching_service import MatchingService
+from services.base_matching_service import BaseMatchingService
 from services.storage_service import StorageService
 from models.request_models import MatchRequest
 from models.response_models import MatchResponse, MatchResult
@@ -15,7 +15,7 @@ class MatchController:
     def __init__(
         self,
         job_posting_service: JobPostingService,
-        matching_service: MatchingService,
+        matching_service: BaseMatchingService,
         storage_service: StorageService
     ):
         self.job_posting_service = job_posting_service
@@ -34,6 +34,7 @@ class MatchController:
                 )
             
             resume_skills = resume.get("skills", [])
+            resume_text = resume.get("summary_text", "")  # For LLM context
             
             # Process each URL
             matches = []
@@ -55,15 +56,19 @@ class MatchController:
                     # Extract job requirements
                     job_requirements = self.job_posting_service.extract_job_requirements(job_text)
                     
-                    # Calculate match score
-                    match_score = self.matching_service.calculate_match_score(resume_skills, job_requirements)
+                    # Calculate match score (both services now have async interface)
+                    match_score = await self.matching_service.calculate_match_score(
+                        resume_skills, job_requirements, resume_text, job_text
+                    )
                     
-                    # Get missing skills
-                    missing_skills = self.matching_service.get_missing_skills(resume_skills, job_requirements)
+                    # Get missing skills (both services now have async interface)
+                    missing_skills = await self.matching_service.get_missing_skills(
+                        resume_skills, job_requirements, resume_text, job_text
+                    )
                     
-                    # Generate explanation
-                    explanation = self.matching_service.generate_explanation(
-                        resume_skills, job_requirements, match_score
+                    # Generate explanation (both services now have async interface)
+                    explanation = await self.matching_service.generate_explanation(
+                        resume_skills, job_requirements, match_score, resume_text, job_text
                     )
                     
                     matches.append({

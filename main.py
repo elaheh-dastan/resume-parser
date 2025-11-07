@@ -3,8 +3,10 @@ from pathlib import Path
 import os
 
 from services.resume_service import ResumeService
+from services.llm_resume_service import LLMResumeService
 from services.job_posting_service import JobPostingService
 from services.matching_service import MatchingService
+from services.llm_matching_service import LLMMatchingService
 from services.storage_service import InMemoryStorageService
 from services.neo4j_storage_service import Neo4jStorageService
 from services.question_service import QuestionService
@@ -22,10 +24,26 @@ RESUMES_FOLDER = Path("resume-parser/samples/resumes")
 # Storage backend selection (can be 'memory' or 'neo4j')
 STORAGE_BACKEND = os.getenv("STORAGE_BACKEND", "memory").lower()
 
-# Initialize services
-resume_service = ResumeService()
+# Approach selection for resumes and matching (can be 'current' or 'llm')
+RESUMES_APPROACH = os.getenv("RESUMES_APPROACH", "current").lower()
+MATCH_APPROACH = os.getenv("MATCH_APPROACH", "current").lower()
+
+# Initialize services based on configuration
+if RESUMES_APPROACH == "llm":
+    resume_service = LLMResumeService()
+    print(f"Using LLM-based resume parsing (RESUMES_APPROACH={RESUMES_APPROACH})")
+else:
+    resume_service = ResumeService()
+    print(f"Using current regex-based resume parsing (RESUMES_APPROACH={RESUMES_APPROACH})")
+
 job_posting_service = JobPostingService()
-matching_service = MatchingService()
+
+if MATCH_APPROACH == "llm":
+    matching_service = LLMMatchingService()
+    print(f"Using LLM-based matching (MATCH_APPROACH={MATCH_APPROACH})")
+else:
+    matching_service = MatchingService()
+    print(f"Using current rule-based matching (MATCH_APPROACH={MATCH_APPROACH})")
 
 # Initialize storage service based on configuration
 if STORAGE_BACKEND == "neo4j":
