@@ -1,0 +1,7 @@
+main.py
+pyproject.toml
+divar.egg-info/PKG-INFO
+divar.egg-info/SOURCES.txt
+divar.egg-info/dependency_links.txt
+divar.egg-info/requires.txt
+divar.egg-info/top_level.txt

@@ -1,0 +1,44 @@
+from fastapi import FastAPI
+from pathlib import Path
+
+from services.resume_service import ResumeService
+from services.job_posting_service import JobPostingService
+from services.matching_service import MatchingService
+from services.storage_service import StorageService
+from controllers.resume_controller import ResumeController
+from controllers.match_controller import MatchController
+from models.request_models import MatchRequest
+
+# Initialize FastAPI app
+app = FastAPI()
+
+# Configuration
+RESUMES_FOLDER = Path("resume-parser/samples/resumes")
+
+# Initialize services
+resume_service = ResumeService()
+job_posting_service = JobPostingService()
+matching_service = MatchingService()
+storage_service = StorageService()
+
+# Initialize controllers
+resume_controller = ResumeController(resume_service, storage_service, RESUMES_FOLDER)
+match_controller = MatchController(job_posting_service, matching_service, storage_service)
+
+
+@app.get("/resumes")
+async def get_resumes():
+    """GET endpoint to retrieve all resumes from the folder."""
+    return await resume_controller.get_resumes()
+
+
+@app.post("/match")
+async def match_resume(request: MatchRequest):
+    """POST endpoint to match a resume against job postings."""
+    return await match_controller.match_resume(request)
+
+
+if __name__ == "__main__":
+    import uvicorn
+    uvicorn.run(app, host="0.0.0.0", port=8000)
+

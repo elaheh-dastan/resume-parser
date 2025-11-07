@@ -1,0 +1,8 @@
+Metadata-Version: 2.4
+Name: divar
+Version: 0.1.0
+Summary: Resume parsing API
+Requires-Python: >=3.8
+Requires-Dist: fastapi==0.104.1
+Requires-Dist: uvicorn[standard]==0.24.0
+Requires-Dist: pdfplumber==0.10.3
