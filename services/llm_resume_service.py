@@ -18,22 +18,40 @@ class LLMResumeService(BaseResumeService):
     def __init__(
         self,
         api_key: str = None,
-        model: str = "google/gemini-2.0-flash-exp:free",
-        base_url: str = "https://openrouter.ai/api"
+        model: str = None,
+        base_url: str = None,
+        text_limit: int = None
     ):
         """
         Initialize the LLMResumeService.
         
         Args:
             api_key: API key for the LLM service (defaults to env var OPENROUTER_API_KEY)
-            model: Model name to use
-            base_url: Base URL for the API endpoint
+            model: Model name to use (defaults to env var LLM_RESUME_MODEL or LLM_MODEL)
+            base_url: Base URL for the API endpoint (defaults to env var LLM_BASE_URL)
+            text_limit: Maximum text length to send to LLM (defaults to env var LLM_RESUME_TEXT_LIMIT)
         """
         self.api_key = api_key or os.getenv("OPENROUTER_API_KEY", "")
         if not self.api_key:
             logger.warning("No API key provided. Set OPENROUTER_API_KEY environment variable.")
-        self.model = model
-        self.base_url = base_url
+        
+        # Model name: use parameter, then LLM_RESUME_MODEL, then LLM_MODEL, then default
+        self.model = model or os.getenv("LLM_RESUME_MODEL") or os.getenv("LLM_MODEL", "google/gemini-2.0-flash-exp:free")
+        
+        # Base URL: use parameter or env var or default
+        self.base_url = base_url or os.getenv("LLM_BASE_URL", "https://openrouter.ai/api")
+        
+        # Text limit: use parameter or env var or default
+        if text_limit is not None:
+            self.text_limit = text_limit
+        else:
+            text_limit_str = os.getenv("LLM_RESUME_TEXT_LIMIT") or os.getenv("LLM_TEXT_LIMIT", "8000")
+            try:
+                self.text_limit = int(text_limit_str)
+            except ValueError:
+                logger.warning(f"Invalid LLM_RESUME_TEXT_LIMIT value '{text_limit_str}', using default 8000")
+                self.text_limit = 8000
+        
         self._client = None
         # Fallback to regex-based service if LLM fails
         self.fallback_service = ResumeService()
@@ -100,8 +118,8 @@ class LLMResumeService(BaseResumeService):
 
 Extract all available information accurately. For skills, include years of experience if mentioned. Return ONLY valid JSON, no markdown formatting."""
         
-        # Limit text to avoid token limits
-        limited_text = text[:1000]
+        # Limit text to avoid token limits (configurable via env var)
+        limited_text = text[:self.text_limit]
         user_prompt = f"""Parse the following resume text and extract all relevant information:
 
 {limited_text}

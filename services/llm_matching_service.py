@@ -16,22 +16,40 @@ class LLMMatchingService(BaseMatchingService):
     def __init__(
         self,
         api_key: str = None,
-        model: str = "google/gemini-2.0-flash-exp:free",
-        base_url: str = "https://openrouter.ai/api"
+        model: str = None,
+        base_url: str = None,
+        text_limit: int = None
     ):
         """
         Initialize the LLMMatchingService.
         
         Args:
             api_key: API key for the LLM service (defaults to env var OPENROUTER_API_KEY)
-            model: Model name to use
-            base_url: Base URL for the API endpoint
+            model: Model name to use (defaults to env var LLM_MATCHING_MODEL or LLM_MODEL)
+            base_url: Base URL for the API endpoint (defaults to env var LLM_BASE_URL)
+            text_limit: Maximum text length to send to LLM (defaults to env var LLM_MATCHING_TEXT_LIMIT)
         """
         self.api_key = api_key or os.getenv("OPENROUTER_API_KEY", "")
         if not self.api_key:
             logger.warning("No API key provided. Set OPENROUTER_API_KEY environment variable.")
-        self.model = model
-        self.base_url = base_url
+        
+        # Model name: use parameter, then LLM_MATCHING_MODEL, then LLM_MODEL, then default
+        self.model = model or os.getenv("LLM_MATCHING_MODEL") or os.getenv("LLM_MODEL", "google/gemini-2.0-flash-exp:free")
+        
+        # Base URL: use parameter or env var or default
+        self.base_url = base_url or os.getenv("LLM_BASE_URL", "https://openrouter.ai/api")
+        
+        # Text limit: use parameter or env var or default
+        if text_limit is not None:
+            self.text_limit = text_limit
+        else:
+            text_limit_str = os.getenv("LLM_MATCHING_TEXT_LIMIT") or os.getenv("LLM_TEXT_LIMIT", "1000")
+            try:
+                self.text_limit = int(text_limit_str)
+            except ValueError:
+                logger.warning(f"Invalid LLM_MATCHING_TEXT_LIMIT value '{text_limit_str}', using default 1000")
+                self.text_limit = 1000
+        
         self._client = None
         # Fallback to rule-based service if LLM fails
         self.fallback_service = MatchingService()
@@ -104,8 +122,8 @@ Return ONLY a JSON object with this structure:
 
 Job requirements: {requirements_text}
 
-{f"Resume context: {resume_text[:1000]}" if resume_text else ""}
-{f"Job posting context: {job_text[:1000]}" if job_text else ""}
+{f"Resume context: {resume_text[:self.text_limit]}" if resume_text else ""}
+{f"Job posting context: {job_text[:self.text_limit]}" if job_text else ""}
 
 Calculate the match score and provide a brief explanation."""
             
@@ -181,8 +199,8 @@ Return ONLY a JSON array of missing skill names as strings, nothing else. Format
 
 Job requirements: {requirements_text}
 
-{f"Resume context: {resume_text[:1000]}" if resume_text else ""}
-{f"Job posting context: {job_text[:1000]}" if job_text else ""}
+{f"Resume context: {resume_text[:self.text_limit]}" if resume_text else ""}
+{f"Job posting context: {job_text[:self.text_limit]}" if job_text else ""}
 
 Identify which required skills are missing. Return a JSON array of missing skill names."""
             
@@ -261,8 +279,8 @@ Job requirements: {requirements_text}
 
 Match score: {match_score:.2f}
 
-{f"Resume context: {resume_text[:1000]}" if resume_text else ""}
-{f"Job posting context: {job_text[:1000]}" if job_text else ""}
+{f"Resume context: {resume_text[:self.text_limit]}" if resume_text else ""}
+{f"Job posting context: {job_text[:self.text_limit]}" if job_text else ""}
 
 Generate a brief explanation of this match."""
             

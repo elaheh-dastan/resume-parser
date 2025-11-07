@@ -1,0 +1,41 @@
+{
+  "matches": [
+    {
+      "url": "https://careers.divar.ir/positions/AI-Software-Engineer-C9D9A5F4A7",
+      "match_score": 0.4,
+      "missing_skills": [
+        "Go",
+        "Ai"
+      ],
+      "explanation": "The candidate demonstrates strong backend engineering skills and proficiency in Python, which aligns with one of the job requirements. However, they lack experience with Go and AI/ML technologies, which are essential for this AI Software Engineer role, resulting in only a partial match to the position."
+    },
+    {
+      "url": "https://careers.divar.ir/positions/Senior-Software-Engineer-C7E4CB97D3",
+      "match_score": 0.4,
+      "missing_skills": [
+        "Sql",
+        "Java",
+        "Linux",
+        "Ai",
+        "Python",
+        "Docker",
+        "Kubernetes",
+        "Go",
+        "Git"
+      ],
+      "explanation": "The candidate has strong backend development experience and proficiency with Python (Django, Flask), which aligns with the job’s focus on backend services and Python. However, they lack direct experience with several key requirements such as SQL, Java, Docker, Kubernetes, and Go, resulting in only a partial match for this position."
+    },
+    {
+      "url": "https://careers.divar.ir/positions/Senior-Front-End-Engineer-3F27CA465F",
+      "match_score": 0.2,
+      "missing_skills": [
+        "Javascript",
+        "Angular",
+        "Vue",
+        "React",
+        "Git"
+      ],
+      "explanation": "The candidate has strong backend development experience with frameworks such as Laravel, Flask, and Node.js but lacks demonstrated expertise in core front-end technologies and frameworks (JavaScript, Angular, Vue, React) required for this senior front-end engineering role. As a result, there is a low match between the candidate's skills and the job requirements."
+    }
+  ]
+}

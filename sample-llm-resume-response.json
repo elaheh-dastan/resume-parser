@@ -1,0 +1,516 @@
+[
+  {
+    "full_name": "Alina Began",
+    "email": "alina.began@gmail.com",
+    "phone": "(617) 094-5896",
+    "years_experience_total": 2,
+    "skills": [
+      {
+        "name": "Node.js",
+        "years_used": null
+      },
+      {
+        "name": "Django",
+        "years_used": null
+      },
+      {
+        "name": "Ruby on Rails",
+        "years_used": null
+      },
+      {
+        "name": "GraphQL",
+        "years_used": null
+      },
+      {
+        "name": "Express.js",
+        "years_used": null
+      },
+      {
+        "name": "Flask",
+        "years_used": null
+      },
+      {
+        "name": "Laravel",
+        "years_used": null
+      }
+    ],
+    "projects": [
+      {
+        "name": "High-performance data processing pipeline at Cerner",
+        "summary": "Developed a pipeline that improved efficiency by 30%, enabling processing of over 2 million patient records daily for Cerner's Electronic Health Record system."
+      },
+      {
+        "name": "Core API Redesign at Cerner",
+        "summary": "Redesigned and optimized a core API, reducing response time by 40% and increasing throughput by 25%, enhancing user experience for over 10,000 healthcare providers."
+      },
+      {
+        "name": "Monolith to Microservices Migration at Cerner",
+        "summary": "Led a team of 5 engineers to migrate a legacy monolithic application to microservices architecture, increasing scalability and maintainability, and reducing deployment time by 50%."
+      },
+      {
+        "name": "Automated Testing Suite at Cerner",
+        "summary": "Implemented a robust automated testing suite for backend services, improving code coverage by 20% and reducing production bugs by 15%."
+      },
+      {
+        "name": "Scalable Data Storage System at NetApp",
+        "summary": "Designed and implemented a scalable and efficient data storage system, improving performance by 30% and reducing latency by 25%."
+      },
+      {
+        "name": "Deployment Process Optimization at NetApp",
+        "summary": "Streamlined the deployment process of backend services, reducing average deployment time by 40%."
+      },
+      {
+        "name": "Database Query Optimization at NetApp",
+        "summary": "Optimized database queries and caching mechanisms, reducing server response time by 35%."
+      },
+      {
+        "name": "Microservices Migration at NetApp",
+        "summary": "Led a team of four engineers in migrating a critical application to microservices architecture, enhancing maintainability and decreasing downtime incidents by 20%."
+      }
+    ],
+    "education": "Master of Science in Backend Engineering at Kansas State University, Manhattan, KS (Aug 2017 - May 2021). Relevant Coursework: Advanced Data Structures, Distributed Systems, Cloud Computing, Scalability and Performance Optimization, Database Systems, Network Security, Software Engineering, and Machine Learning.",
+    "languages": "English, Mandarin",
+    "summary_text": "Results-driven Backend Engineer with 2 years of experience in designing, implementing, and maintaining high-performance server-side applications. Proficient in multiple programming languages and databases, with a strong aptitude for optimizing code, enhancing system scalability, and ensuring seamless integrations. Adept at collaborating with cross-functional teams to deliver complex projects on time and within budget. Demonstrated ability to quickly adapt to new technologies and contribute effectively to the organization's goals.",
+    "resume_id": "aecc5b1ee2eeb102d0194fecc22167cb",
+    "file_name": "snapchat-backend-engineer-resume-example-Z8wUe.pdf"
+  },
+  {
+    "full_name": "Thi Schump",
+    "email": "thi.schump@gmail.com",
+    "phone": "(915) 106-9146",
+    "years_experience_total": 3,
+    "skills": [
+      {
+        "name": "SQL",
+        "years_used": null
+      },
+      {
+        "name": "Python",
+        "years_used": null
+      },
+      {
+        "name": "Data Modeling",
+        "years_used": null
+      },
+      {
+        "name": "ETL/ELT Pipelines",
+        "years_used": null
+      },
+      {
+        "name": "Cloud Computing (AWS, GCP, Azure)",
+        "years_used": null
+      },
+      {
+        "name": "Big Data Technologies (Hadoop, Spark)",
+        "years_used": null
+      },
+      {
+        "name": "NoSQL Databases (MongoDB, Cassandra)",
+        "years_used": null
+      }
+    ],
+    "projects": [
+      {
+        "name": "Data Pipeline at Matter Solutions",
+        "summary": "Developed and implemented a data pipeline that reduced manual data entry time by 70%, resulting in a 20% improvement in overall productivity."
+      },
+      {
+        "name": "Automated ETL Process at Matter Solutions",
+        "summary": "Built and maintained an automated ETL process to ensure the accuracy of data being transferred between the company’s various databases and systems."
+      },
+      {
+        "name": "Data Warehouse at Matter Solutions",
+        "summary": "Designed a data warehouse that increased Matter Solutions' ability to analyze customer data by 50%."
+      },
+      {
+        "name": "Machine Learning Model at Matter Solutions",
+        "summary": "Created a machine learning model that identified customer trends and improved customer segmentation by 25%."
+      },
+      {
+        "name": "Data Warehouse Solution at Big Horn Data Services",
+        "summary": "Developed a data warehouse solution that improved customer data retrieval by 40%, resulting in a 10% increase in customer satisfaction."
+      },
+      {
+        "name": "Automated ETL Pipeline at Big Horn Data Services",
+        "summary": "Designed and implemented an automated ETL pipeline to ingest customer data from multiple sources, reducing manual data entry errors by 30%."
+      },
+      {
+        "name": "Dashboard for Real-time Analytics at Big Horn Data Services",
+        "summary": "Created a dashboard that provided real-time analytics and visualizations for customer data, resulting in a 20% increase in data accuracy."
+      },
+      {
+        "name": "AI-driven Predictive Analytics Model at Big Horn Data Services",
+        "summary": "Developed an AI-driven predictive analytics model that increased customer retention by 25%."
+      }
+    ],
+    "education": "Bachelor of Science in Data Engineering at University of Wyoming, Laramie, WY (Sep 2016 - May 2020). Relevant Coursework: Algorithms, Database Systems, Data Mining, Machine Learning, Data Visualization, and Data Warehousing.",
+    "languages": "English, Spanish",
+    "summary_text": "I am a Data Engineer with over 3 years of professional experience developing data pipelines, ETL processes, data warehouses, and data lakes. I have a proven track record of creating and managing data solutions that are scalable, secure, and optimized for performance. I also possess expertise in data modeling and analysis, data visualization, and programming languages such as Python and SQL. My ability to work in a fast-paced environment and communicate effectively with both technical and non-technical stakeholders has enabled me to successfully deliver projects on tight deadlines. My goal is to continue to develop my skills and contribute to the growth of the organization.",
+    "resume_id": "382601711f3502457998d25b7daba82b",
+    "file_name": "microsoft-data-engineer-resume-example-CMCN7.pdf"
+  },
+  {
+    "full_name": "Thom Wilson",
+    "email": "email@email.com",
+    "phone": "(541) 754-3010",
+    "years_experience_total": 4,
+    "skills": [
+      {
+        "name": "Java",
+        "years_used": null
+      },
+      {
+        "name": "Database",
+        "years_used": null
+      },
+      {
+        "name": "Android Platform",
+        "years_used": null
+      },
+      {
+        "name": "End-to-end Systems",
+        "years_used": null
+      },
+      {
+        "name": "Functional Programming",
+        "years_used": null
+      },
+      {
+        "name": "Microservices on AWS, GCP, and Azure",
+        "years_used": null
+      },
+      {
+        "name": "Multithreaded Programming",
+        "years_used": null
+      },
+      {
+        "name": "Object-Oriented Design",
+        "years_used": null
+      }
+    ],
+    "projects": [
+      {
+        "name": "Top-selling Kids App",
+        "summary": "Developed a top-selling app for kids with 300K+ downloads and over $350K in revenue."
+      },
+      {
+        "name": "Cell-M Android App",
+        "summary": "Supported 20,000+ online users; most popular app maintained a 4.5/5 rating with over 25,000 downloads. Envisioned, developed, and deployed preloaded applications and games for Android devices."
+      },
+      {
+        "name": "Black Geese Trading Android Games",
+        "summary": "Developed and tested 30+ Android games generating about $250K within eight months. Played a central role in writing application logic and UI resource development."
+      },
+      {
+        "name": "AltraxYz Android Applications",
+        "summary": "Developed 25+ fully functional Android applications, implemented subscriber/follower and invite systems, and deployed an app on the Android App Store supporting multiple OS releases."
+      }
+    ],
+    "education": "Bachelor’s Degree in Software Engineering, UCLA, East Los Angeles (01/2018—03/2022); Associate’s Degree in Software Development, Brooks College, Orlando (01/2015—02/2016); Android application programming, Jan Borchers, Aachen University, Online (05/2012—03/2014); Application Development Certificate, Google Academy, Online (01/2011—08/2012)",
+    "languages": "Russian (Native speaker), Spanish (Highly proficient), English (Native speaker)",
+    "summary_text": "Energetic and motivated Android Developer with 4+ years of experience writing unique code for top businesses. Qualified to support Adobe in modernizing its world-renowned products and able to deliver an incredible user experience. Developed top-selling apps in previous roles for kids (300K+ downloads to date) that brought over $350K.",
+    "resume_id": "becef2d5501de038bb78bf29cd77a8d7",
+    "file_name": "Android-developer-resume-example.pdf"
+  },
+  {
+    "full_name": "Paul CALIARI",
+    "email": "pcali@email.com",
+    "phone": "(555) 123-4567",
+    "years_experience_total": 5,
+    "skills": [
+      {
+        "name": "Amazon Web Services",
+        "years_used": null
+      },
+      {
+        "name": "Git",
+        "years_used": null
+      },
+      {
+        "name": "Jenkins",
+        "years_used": null
+      },
+      {
+        "name": "Python",
+        "years_used": null
+      },
+      {
+        "name": "Java",
+        "years_used": null
+      },
+      {
+        "name": "Kubernetes",
+        "years_used": null
+      },
+      {
+        "name": "Terraform",
+        "years_used": null
+      },
+      {
+        "name": "Ansible",
+        "years_used": null
+      },
+      {
+        "name": "Docker",
+        "years_used": null
+      },
+      {
+        "name": "CloudFormation",
+        "years_used": null
+      }
+    ],
+    "projects": [
+      {
+        "name": "Cloud Platform on AWS",
+        "summary": "Managed development of a robust Cloud platform sitting on AWS architecture, guided 15+ engineers while implementing infrastructure as code using CloudFormation and Terraform, managed AWS resources, automation, monitoring, disaster recovery, and capacity planning."
+      },
+      {
+        "name": "CI/CD Pipeline Automation",
+        "summary": "Spearheaded 100% of code repositories in GitHub and set up automated CI/CD pipeline for all product lines."
+      },
+      {
+        "name": "Cloud Migration",
+        "summary": "Co-led a team of 4 DevOps engineers in the transition from CP to AWS, saving the company $2M per year."
+      }
+    ],
+    "education": "B.S., Computer Science, Sacred Heart University, September 2014 - May 2018, Fairfield, CT",
+    "languages": null,
+    "summary_text": "DevOps engineer with 5 years of experience managing AWS infrastructure for applications with millions of users. I have helped save over $1.75M by reducing infrastructure costs while improving performance. Looking to grow my management and communications skills in a dynamic environment.",
+    "resume_id": "de221e5b0d50133a68c2ccedbe0e7ecd",
+    "file_name": "DevOps-Engineer-Sample-Resume.pdf"
+  },
+  {
+    "full_name": "Lakshmi Banitt",
+    "email": "lakshmi.banitt@gmail.com",
+    "phone": "(642) 392-9344",
+    "years_experience_total": 1,
+    "skills": [
+      {
+        "name": "Python",
+        "years_used": null
+      },
+      {
+        "name": "Docker",
+        "years_used": null
+      },
+      {
+        "name": "Kubernetes",
+        "years_used": null
+      },
+      {
+        "name": "Terraform",
+        "years_used": null
+      },
+      {
+        "name": "Ansible",
+        "years_used": null
+      },
+      {
+        "name": "Prometheus",
+        "years_used": null
+      },
+      {
+        "name": "Elasticsearch",
+        "years_used": null
+      },
+      {
+        "name": "Cloud Computing",
+        "years_used": null
+      },
+      {
+        "name": "Infrastructure Automation",
+        "years_used": null
+      },
+      {
+        "name": "System Monitoring",
+        "years_used": null
+      },
+      {
+        "name": "Incident Response",
+        "years_used": null
+      },
+      {
+        "name": "Data Migration",
+        "years_used": null
+      },
+      {
+        "name": "Disaster Recovery",
+        "years_used": null
+      },
+      {
+        "name": "Software Deployment",
+        "years_used": null
+      }
+    ],
+    "projects": [
+      {
+        "name": "System Monitoring Tool Implementation",
+        "summary": "Led the development and implementation of a new system monitoring tool that improved system reliability by 30%, significantly reducing downtime and saving the company an estimated $2 million annually."
+      },
+      {
+        "name": "Infrastructure Migration Project",
+        "summary": "Oversaw a major infrastructure migration project that was completed ahead of schedule and 15% under budget, resulting in enhanced system performance and stability."
+      },
+      {
+        "name": "Automated Network Monitoring System",
+        "summary": "Implemented a new automated system for monitoring network performance, resulting in a 30% reduction in downtime and a 20% improvement in system reliability."
+      },
+      {
+        "name": "Critical Data Migration Project",
+        "summary": "Successfully managed a critical data migration project, moving over 2TB of data to a new secure cloud platform with zero data loss and no disruption to services."
+      },
+      {
+        "name": "Disaster Recovery Plan Revamp",
+        "summary": "Led a team that revamped the company's disaster recovery plan, reducing system recovery time by 50% and significantly improving the company's resilience to potential data breaches or system failures."
+      },
+      {
+        "name": "Software Deployment Streamlining",
+        "summary": "Streamlined the process of software deployment and updates, resulting in a 40% reduction in time spent on these tasks and a 25% reduction in associated costs."
+      }
+    ],
+    "education": "Bachelor of Science in Information Technology, University of Maryland, College Park, MD (Aug 2017 - May 2022)",
+    "languages": "English, Hindi",
+    "summary_text": "Highly dedicated Site Reliability Engineer with a year of experience in managing, maintaining, and improving the stability of large scale IT systems. Proficient in various programming languages, cloud technologies, and infrastructure automation tools. Demonstrates strong problem-solving abilities, a keen eye for detail, and a proactive approach to identifying and resolving system malfunctions. Committed to optimizing system performance and efficiency, reducing downtime, and ensuring maximum site reliability.",
+    "resume_id": "6dd55c2b0a451f90b182a57ae963eb42",
+    "file_name": "oracle-site-reliability-engineer-resume-example-zaFl0.pdf"
+  },
+  {
+    "full_name": "Eugene Poluiakhtov",
+    "email": "epguitars@yahoo.com",
+    "phone": "+995-51111-49-09",
+    "years_experience_total": 3,
+    "skills": [
+      {
+        "name": "FastAPI",
+        "years_used": null
+      },
+      {
+        "name": "Selenium",
+        "years_used": null
+      },
+      {
+        "name": "Postgres",
+        "years_used": null
+      },
+      {
+        "name": "Celery",
+        "years_used": null
+      },
+      {
+        "name": "React",
+        "years_used": null
+      },
+      {
+        "name": "Github Actions",
+        "years_used": null
+      },
+      {
+        "name": "Web-scraping",
+        "years_used": null
+      },
+      {
+        "name": "RabbitMQ",
+        "years_used": null
+      },
+      {
+        "name": "Docker",
+        "years_used": null
+      },
+      {
+        "name": "Redis",
+        "years_used": null
+      },
+      {
+        "name": "Elasticsearch",
+        "years_used": null
+      },
+      {
+        "name": "Jinja2",
+        "years_used": null
+      },
+      {
+        "name": "asyncio",
+        "years_used": null
+      },
+      {
+        "name": "Playwright",
+        "years_used": null
+      },
+      {
+        "name": "httpx",
+        "years_used": null
+      },
+      {
+        "name": "Python",
+        "years_used": null
+      },
+      {
+        "name": "MySQL",
+        "years_used": null
+      },
+      {
+        "name": "Selectolax",
+        "years_used": null
+      },
+      {
+        "name": "MongoDB",
+        "years_used": null
+      },
+      {
+        "name": "scrapy-cluster",
+        "years_used": null
+      },
+      {
+        "name": "pandas",
+        "years_used": null
+      },
+      {
+        "name": "scrapy",
+        "years_used": null
+      },
+      {
+        "name": "problem solving",
+        "years_used": null
+      },
+      {
+        "name": "communication",
+        "years_used": null
+      }
+    ],
+    "projects": [
+      {
+        "name": "Eventbridges.com",
+        "summary": "Website aggregator of real-life events in different countries and cities. Developed adjustable architecture for easy locales scaling, built an AI service to manage content, developed DB structure, responsible for backend and frontend."
+      },
+      {
+        "name": "Hybrid Savings",
+        "summary": "Developed flexible scraping service for ecommerce, built scalable web scraping service, API for application team, and administration website for content management."
+      },
+      {
+        "name": "Legalbet",
+        "summary": "Developed and maintained service for data gathering, transforming and loading from bookmaker websites. Designed system architecture, developed LLM-based scraping solution, worked with anti-bot systems, reduced LLM product costs."
+      },
+      {
+        "name": "Telehound",
+        "summary": "Search engine for Telegram messenger. Developed ETL layers, worked on frontend and backend, implemented semantic search based on embeddings vector search."
+      },
+      {
+        "name": "Digeltech Private Limited",
+        "summary": "Developed and supported automated data extraction service from online marketplaces (~3m stable updates per day), designed custom proxy management system, refactored scrapers, built Amazon scraper."
+      },
+      {
+        "name": "AfishaPeredelano",
+        "summary": "Developed web-scraping service for event aggregator app, built AI-based scraper, developed API components and database structure, performed devops, code reviews, and mentoring."
+      },
+      {
+        "name": "Freelance",
+        "summary": "Developed scrapers, APIs, and automation tools. Improved communication, problem solving, and technical skills."
+      }
+    ],
+    "education": "Computer Science, Novosibirsk State Technical University, 2018-2019; Python for Data Science, AI & Development, Coursera (IBM), 2025; Advanced Python, Udemy (Dr. Fred Baptiste), 2023",
+    "languages": "English, Russian",
+    "summary_text": "Software engineer with 3+ years of experience in backend development, ETL, and web scraping. Led and contributed to multiple projects involving scalable architectures, AI-based solutions, and automation for data extraction and processing. Skilled in Python, FastAPI, Docker, and modern web technologies.",
+    "resume_id": "a816597e0fa0cae2b3e51ab7eb77cbd7",
+    "file_name": "1746551630474.pdf"
+  }
+]
